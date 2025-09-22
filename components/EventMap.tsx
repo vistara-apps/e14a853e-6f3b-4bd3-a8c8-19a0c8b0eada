@@ -1,6 +1,7 @@
 'use client';
 
 import { MOCK_EVENTS } from '@/lib/constants';
+import { cn } from '@/lib/utils';
 
 export function EventMap() {
   return (

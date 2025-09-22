@@ -9,74 +9,76 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        // Design system color tokens
+        // Design system color tokens from spec
+        bg: "hsl(220 15% 95%)",
+        accent: "hsl(160 70% 50%)",
+        primary: "hsl(210 40% 40%)",
+        surface: "hsl(220 15% 100%)",
+        "text-primary": "hsl(220 15% 15%)",
+        "text-secondary": "hsl(220 15% 45%)",
+
+        // Extended color palette
         primary: {
-          DEFAULT: "var(--primary)",
-          50: "var(--primary-50)",
-          100: "var(--primary-100)",
-          200: "var(--primary-200)",
-          300: "var(--primary-300)",
-          400: "var(--primary-400)",
-          500: "var(--primary-500)",
-          600: "var(--primary-600)",
-          700: "var(--primary-700)",
-          800: "var(--primary-800)",
-          900: "var(--primary-900)",
-          950: "var(--primary-950)",
-        },
-        secondary: {
-          DEFAULT: "var(--secondary)",
-          50: "var(--secondary-50)",
-          100: "var(--secondary-100)",
-          200: "var(--secondary-200)",
-          300: "var(--secondary-300)",
-          400: "var(--secondary-400)",
-          500: "var(--secondary-500)",
-          600: "var(--secondary-600)",
-          700: "var(--secondary-700)",
-          800: "var(--secondary-800)",
-          900: "var(--secondary-900)",
-          950: "var(--secondary-950)",
+          50: "hsl(210 40% 98%)",
+          100: "hsl(210 40% 95%)",
+          200: "hsl(210 40% 90%)",
+          300: "hsl(210 40% 80%)",
+          400: "hsl(210 40% 65%)",
+          500: "hsl(210 40% 50%)",
+          600: "hsl(210 40% 40%)",
+          700: "hsl(210 40% 30%)",
+          800: "hsl(210 40% 20%)",
+          900: "hsl(210 40% 10%)",
+          950: "hsl(210 40% 5%)",
         },
         accent: {
-          DEFAULT: "var(--accent)",
-          50: "var(--accent-50)",
-          100: "var(--accent-100)",
-          200: "var(--accent-200)",
-          300: "var(--accent-300)",
-          400: "var(--accent-400)",
-          500: "var(--accent-500)",
-          600: "var(--accent-600)",
-          700: "var(--accent-700)",
-          800: "var(--accent-800)",
-          900: "var(--accent-900)",
-          950: "var(--accent-950)",
-        },
-        muted: {
-          DEFAULT: "var(--muted)",
-          foreground: "var(--muted-foreground)",
-        },
-        destructive: {
-          DEFAULT: "var(--destructive)",
-          foreground: "var(--destructive-foreground)",
-        },
-        border: "var(--border)",
-        input: "var(--input)",
-        ring: "var(--ring)",
-        chart: {
-          1: "var(--chart-1)",
-          2: "var(--chart-2)",
-          3: "var(--chart-3)",
-          4: "var(--chart-4)",
-          5: "var(--chart-5)",
+          50: "hsl(160 70% 98%)",
+          100: "hsl(160 70% 95%)",
+          200: "hsl(160 70% 90%)",
+          300: "hsl(160 70% 80%)",
+          400: "hsl(160 70% 65%)",
+          500: "hsl(160 70% 50%)",
+          600: "hsl(160 70% 40%)",
+          700: "hsl(160 70% 30%)",
+          800: "hsl(160 70% 20%)",
+          900: "hsl(160 70% 10%)",
+          950: "hsl(160 70% 5%)",
         },
       },
+      spacing: {
+        // Design system spacing tokens
+        xs: "4px",
+        sm: "8px",
+        md: "16px",
+        lg: "24px",
+        xl: "32px",
+      },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        // Design system radius tokens
+        lg: "12px",
+        md: "8px",
+        sm: "4px",
+        xl: "16px",
+      },
+      fontSize: {
+        // Design system typography
+        body: ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+        caption: ["14px", { lineHeight: "1.4", fontWeight: "400" }],
+        display: ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+        heading: ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+      },
+      boxShadow: {
+        // Design system shadows
+        card: "0 4px 12px hsla(220, 15%, 10%, 0.08)",
+      },
+      transitionDuration: {
+        // Design system motion
+        base: "200ms",
+        fast: "100ms",
+      },
+      transitionTimingFunction: {
+        // Design system easing
+        base: "cubic-bezier(0.2, 0, 0.2, 1)",
       },
       keyframes: {
         "accordion-down": {

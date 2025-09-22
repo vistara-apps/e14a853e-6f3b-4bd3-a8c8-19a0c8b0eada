@@ -1,0 +1,14 @@
+{
+  "name": "VibeFinder",
+  "description": "VibeFinder is a Base Mini App built with Zara.",
+  "image": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=OG",
+  "external_url": "https://e14a853e-6f3b-4bd3-a8c8-19a0c8b0eada.vercel.app",
+  "properties": {
+    "app": {
+      "name": "VibeFinder",
+      "description": "VibeFinder is a Base Mini App built with Zara.",
+      "url": "https://e14a853e-6f3b-4bd3-a8c8-19a0c8b0eada.vercel.app",
+      "icon": "https://0co.to/images/zara-2.png"
+    }
+  }
+}

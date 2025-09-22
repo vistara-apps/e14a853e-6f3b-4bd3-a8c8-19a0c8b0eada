@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MOCK_EVENTS } from '@/lib/constants';
 import { EventCard } from './EventCard';
 import { ChevronUp } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export function EventFeed() {
   const [isExpanded, setIsExpanded] = useState(false);

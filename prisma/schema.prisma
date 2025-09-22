@@ -1,0 +1,112 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userId        String   @id @unique
+  farcasterId   String?  @unique
+  linkedWallet  String?
+  interests     String[] // JSON array of interest strings
+  attendedEvents String[] // JSON array of event IDs
+  invitedEvents  String[] // JSON array of event IDs
+  friends       String[] // JSON array of user IDs
+  displayName   String?
+  avatar        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  organizedEvents Event[] @relation("EventOrganizer")
+  chatMessages    ChatMessage[]
+  eventAttendees  EventAttendee[]
+  eventInterests  EventInterest[]
+
+  @@map("users")
+}
+
+model Event {
+  eventId         String   @id @unique
+  eventName       String
+  description     String
+  startTime       DateTime
+  endTime         DateTime
+  locationName    String
+  locationAddress String
+  locationLat     Float
+  locationLng     Float
+  category        String
+  organizerId     String
+  attendeeCount   Int      @default(0)
+  interestedCount Int      @default(0)
+  imageUrl        String?
+  price           Float?
+  tags            String[] // JSON array of tags
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  organizer     User         @relation("EventOrganizer", fields: [organizerId], references: [userId])
+  attendees     EventAttendee[]
+  interested    EventInterest[]
+  chatRoom      ChatRoom?
+
+  @@map("events")
+}
+
+model EventAttendee {
+  id       String @id @default(cuid())
+  eventId  String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@map("event_attendees")
+}
+
+model EventInterest {
+  id         String   @id @default(cuid())
+  eventId    String
+  userId     String
+  expressedAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@map("event_interests")
+}
+
+model ChatRoom {
+  roomId     String @id @unique
+  eventId    String @unique
+  createdAt  DateTime @default(now())
+
+  event    Event         @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
+  messages ChatMessage[]
+
+  @@map("chat_rooms")
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  userId    String
+  content   String
+  timestamp DateTime @default(now())
+
+  room ChatRoom @relation(fields: [roomId], references: [roomId], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@map("chat_messages")
+}
